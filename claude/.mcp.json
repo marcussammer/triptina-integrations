@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "triptina": {
+      "type": "http",
+      "url": "https://triptina.com/mcp"
+    }
+  }
+}

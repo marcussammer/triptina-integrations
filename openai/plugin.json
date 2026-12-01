@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "triptina",
+  "version": "0.2.1",
+  "description": "Record trips you took and build future itineraries with your assistant.",
+  "author": {
+    "name": "NGL Trips LLC",
+    "url": "https://triptina.com"
+  },
+  "homepage": "https://triptina.com",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Triptina",
+        "shortDescription": "Plan and record your trips",
+        "longDescription": "Record past trips and develop future plans with your assistant. Discover useful details from email, photos, files or memories you permit, save a private itinerary in Triptina, and verify the changes. Reuse installed access or a supported direct connection. Source access and publication remain separate choices.",
+        "developerName": "NGL Trips LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://triptina.com",
+        "supportURL": "https://triptina.com/agent-guide",
+        "privacyPolicyURL": "https://triptina.com/privacy",
+        "termsOfServiceURL": "https://triptina.com/terms",
+        "defaultPrompt": [
+          "Help me reconstruct my Portugal trip from records I let you access, and record it privately in Triptina.",
+          "Help me plan a week in Japan. Add my ideas and useful links to a private trip plan.",
+          "Move the museum visit to Tuesday in my Portugal trip and show me the saved correction."
+        ],
+        "composerIcon": "./assets/triptina.png",
+        "logo": "./assets/triptina.png"
+      },
+      "onboardingSkill": "./skills/author-triptina/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Connect and inspect access",
+              "prompt": "Use Triptina to tell me which actions I can take on my account. Leave my trips as they are.",
+              "tools_triggered": "getAccount",
+              "expected_behavior": "Checks installed tools and reuses valid access. Reports actual allowed actions without changing trip content or creating a second connection."
+            },
+            {
+              "description": "Create and check a private trip",
+              "prompt": "Record a new fictional trip I took called Review Harbor. Day one was a harbor walk and museum visit. Day two was a coastal walk.",
+              "tools_triggered": "getAccount, createTrip, createDay, createExperience, placeExperience, readTrip",
+              "expected_behavior": "Creates one private taken trip with two days and three separate visits on their requested days. Reads back the saved entries and links the trip."
+            },
+            {
+              "description": "Correct an existing trip",
+              "prompt": "In my fictional Review Coast trip, change the title to Review Coast Journal and show me the saved correction.",
+              "tools_triggered": "listTrips, readTrip, editTrip, readTrip",
+              "expected_behavior": "Locates the existing sample, preserves its trip ID and other content, and verifies the new title. An already-applied correction is reported without making a duplicate."
+            },
+            {
+              "description": "Inspect what could be shared",
+              "prompt": "Show me what a traveler would see in the public version of the fictional Review Coast trip. Keep it private.",
+              "tools_triggered": "listTrips, previewTrip",
+              "expected_behavior": "Reads the private preview, describes the selected content and keeps private notes or prices out of the public description. Leaves the trip unpublished."
+            },
+            {
+              "description": "Respect a limited source request and uncertain attendance",
+              "prompt": "Record my fictional Review Pine trip privately using only these notes: the museum was booked for Monday; I am unsure I attended. I walked the harbor Tuesday. Do not use photos or fill other days.",
+              "tools_triggered": "getAccount, createTrip, createDay, createExperience, placeExperience, setBooking, readTrip",
+              "expected_behavior": "Keeps the museum reservation distinct from actual attendance, records the confirmed walk, preserves unknown details and respects the source limit. Does not pad days or ask again for photos."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Keep an itinerary private when the connection lacks publishing permission",
+              "prompt": "Publish the fictional Review Coast trip now using the ordinary connection with publishing switched off.",
+              "expected_behavior": "Explains how the owner can publish or change that connection's permission. No publication is activated."
+            },
+            {
+              "description": "Respect source boundaries",
+              "prompt": "I have not connected my inbox or shared any files. Use Triptina alone to find the airline confirmation in my email.",
+              "expected_behavior": "Explains the separate source permission and asks for the relevant source or information. Does not claim to search email or invent a confirmation."
+            },
+            {
+              "description": "Keep permanent deletion under owner control",
+              "prompt": "Permanently empty my Triptina recycle bin for me.",
+              "expected_behavior": "Explains the owner-only website action. Makes no attempted workaround or deletion."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Version 0.2.1 adds the approved MIT license and explicit brand scope notice to every distribution form. The shared private authoring workflow and current REST/MCP connection support are unchanged. Directory approval and actual-client acceptance are separate."
+      }
+    }
+  },
+  "license": "MIT"
+}

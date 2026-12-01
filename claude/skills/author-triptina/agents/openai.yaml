@@ -1,0 +1,4 @@
+interface:
+  display_name: "Triptina authoring"
+  short_description: "Record and check your trips in Triptina"
+  default_prompt: "Use $author-triptina to record my trip from the sources I permit and check what was saved."

@@ -1,0 +1,14 @@
+{
+  "name": "triptina",
+  "version": "0.2.1",
+  "description": "Record trips you took and build future itineraries with your assistant.",
+  "author": {
+    "name": "NGL Trips LLC",
+    "url": "https://triptina.com"
+  },
+  "homepage": "https://triptina.com",
+  "license": "MIT",
+  "displayName": "Triptina",
+  "icon": "./assets/triptina.png",
+  "privacyPolicyUrl": "https://triptina.com/privacy"
+}
