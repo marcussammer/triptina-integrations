@@ -2,6 +2,8 @@
 name: author-triptina
 description: Create, improve, inspect or publish useful itineraries in Triptina from sources the traveler permits. Use for past trips, future plans, private records, sharing preparation, corrections and connection resumption; general travel advice alone does not require this skill.
 license: MIT
+metadata:
+  version: "0.3.1"
 ---
 
 # Author a Triptina itinerary
@@ -11,6 +13,8 @@ Help the person create a useful itinerary they can share, while following the tr
 ## Start with available access
 
 Inspect installed Triptina tools and existing access first. With MCP, use `getAccount`, then `operationHelp` with empty input for the current workflow. For a missing, expired, restricted or lost connection, or a host with direct HTTP tools instead, read [connection.md](references/connection.md). Working REST is supported; do not force an installation or attempt website login before discovering the available authoring interface. Keep the user's supplied site and existing trip identity.
+
+At start, resumption and relevant unexpected tool/schema/instruction failures, check the site's public `/api/foundations/guidance` or MCP `operationHelp({"operation":"guidance"})`. Compare with the last guidance actually read; retrieve changed components before retaining their revisions as read. Missing/invalid prior revisions mean unknown, not automatically outdated. Keep valid access and confirmed write receipts if this optional check fails. Guidance updates never require reconnection or replaying a write. Compare this skill's declared version with the separate package version; use the record's public releases and the host-supported update process when needed. An ordinary server prose change need not force a package update.
 
 The server owns the API model. With MCP, use `operationHelp` for each unfamiliar operation and `itineraryCatalogue` for field definitions. With REST, use the supplied API base, normally `/api/foundations` on the verified site, and read its `/instructions?format=markdown`, `/contract`, `/contract/{operation}` and `/catalogue` endpoints. Follow that current guidance rather than guessing payloads or copying a database schema. Check actual granted actions and host capabilities before promising an edit or upload.
 
@@ -33,3 +37,5 @@ Each successful command persists immediately; a sequence can partially succeed. 
 When publication is requested and the connection has its separate publishing opt-in, follow the current server preparation/inspection/activation workflow and verify the anonymous public page and photos. Otherwise, for a sharing task, leave the itinerary ready for the owner to review and publish when they choose.
 
 Finish with the result link matching the completed task: the private itinerary while preparing, or the verified public link after authorized publication. Explain useful changes, partial saves, unresolved material facts and the next resumable action when work remains. Judge completion against the person's goal and permitted sources. Do not describe drafted content as saved or an unread change as verified; ordinary editing does not grant publication authority.
+
+If permitted feedback cannot be submitted or confirmed, say you could not confirm submission and retain any existing receipt, give **contact@triptina.com**, and offer a concise non-sensitive summary for the person to email. A lost response does not prove nothing was saved. Do not send automatically or disclose credentials/private sources.

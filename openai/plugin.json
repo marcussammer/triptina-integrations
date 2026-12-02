@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "triptina",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Create and share useful travel itineraries with your own assistant, from past trips to future plans.",
   "author": {
     "name": "NGL Trips LLC",
@@ -88,7 +88,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Version 0.3.0 leads with useful itineraries to share, clarifies authorized photo selection and processed-copy preparation, and carries requested permitted publication through verification. Private-only tasks, source boundaries, exclusions and publication permissions are preserved. Prepared packages do not establish directory approval or actual-client acceptance."
+        "release_notes": "Version 0.3.1 adds public API, instruction, MCP workflow/tool and package revision checks, with model-visible MCP update notices and support at contact@triptina.com when feedback submission cannot be confirmed. Reuse valid access and retain confirmed receipts; guidance updates do not reconnect, replay writes or grant new permissions. Installed static packages still require the host-supported update process, and host discovery capabilities vary."
       }
     }
   },

@@ -2,6 +2,12 @@
 
 Use this reference only for access setup, permission failure, resumption or direct REST. Keep the original trip request while resolving access. REST operation paths below are relative to the verified API base; website paths such as `/agents` are relative to the site origin.
 
+## Guidance freshness is separate from access
+
+Read the public `/api/foundations/guidance` record on the supplied site, or MCP `operationHelp({"operation":"guidance"})`, at start/resumption and after relevant unexpected tool/schema/instruction failures. Compare component revisions with what you last read, fetch changed guidance, and only then retain those revisions as read. A missing check leaves freshness unknown. A content revision or a new package version is not evidence that a valid grant expired; do not open another approval, replace credentials or replay a confirmed write for that reason. Native MCP uses the host's OAuth/refresh handling, not the direct API token-storage procedure below. Static installed packages require the host-supported update process and cannot be silently replaced by a server notice.
+
+If feedback cannot be submitted or confirmed, say you could not confirm submission and retain any existing receipt and offer a concise non-sensitive summary for the person to email to **contact@triptina.com**. A lost response does not prove nothing was saved. Do not email automatically or attach credentials/private sources.
+
 ## Reuse first
 
 Check installed MCP tools and their account response before opening another connection. Reuse a valid connection and its actual granted capabilities. A tool visible in another conversation is not necessarily available here. If the host exposes only reads, explain that concrete limit; check for a permitted authenticated HTTP route before requiring a different host. The current starting guide is `https://triptina.com/agent-guide`; use the equivalent page on an explicitly supplied site. Do not switch a test or local task to production.

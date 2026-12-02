@@ -13,3 +13,5 @@ These are distribution packages for private installation and testing. Local vali
 The authored integration materials use the [MIT license](LICENSE), copyright 2026 NGL Trips LLC. The [scope and branding notice](NOTICE.md) separately permits the unchanged logo to accompany the official package while reserving broader branding rights. The Triptina application, service and customer data are outside this license grant.
 
 Website: [triptina.com](https://triptina.com). Connection help: [assistant starting guide](https://triptina.com/agent-guide). Policies: [Privacy](https://triptina.com/privacy) and [Terms](https://triptina.com/terms).
+
+The skill declares package version 0.3.1. Current server guidance revisions and the public update location are available at [guidance status](https://triptina.com/api/foundations/guidance). Installed static instructions require a host-supported update; guidance updates do not require a new account connection. If permitted feedback cannot be submitted or confirmed, offer a concise non-sensitive summary for the person to email to **contact@triptina.com**; do not send automatically.
