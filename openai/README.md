@@ -1,6 +1,8 @@
 # Triptina authoring package
 
-Triptina helps your assistant record trips you took, develop future plans, and check saved itinerary changes. The included `author-triptina` skill works from the sources you permit, treats photos as useful evidence, preserves unknown details and distinguishes collected information from verified saves. New trips are private. Preparing an itinerary for sharing does not publish it.
+Create itineraries worth sharing with your own AI assistant. Triptina brings together routes, days, activities, stays and selected photos so someone else can follow the trip and find useful ideas. The included `author-triptina` skill helps reconstruct past trips, develop future plans and prepare a public itinerary to publish. It also supports private journals, plans and corrections.
+
+The skill works from sources you permit and checks what was saved. New trips start private. Preparing a public version does not publish it; you decide when it goes live.
 
 The OpenAI portable plugin uses `plugin.json` and `mcp.json`. The generated Claude plugin uses `.claude-plugin/plugin.json` and `.mcp.json`. Both contain the same skill. The separate skill ZIP contains one `author-triptina` folder and does not install a connector. Use the artifact matching your host; these archives are not interchangeable. A working direct REST connection remains supported when the host provides suitable authenticated HTTP tools.
 

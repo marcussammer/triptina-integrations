@@ -1,4 +1,4 @@
 interface:
   display_name: "Triptina authoring"
-  short_description: "Record and check your trips in Triptina"
-  default_prompt: "Use $author-triptina to record my trip from the sources I permit and check what was saved."
+  short_description: "Create and share itineraries in Triptina"
+  default_prompt: "Use $author-triptina to turn my trip into a useful itinerary with suitable photos and a public version I can decide to publish."
