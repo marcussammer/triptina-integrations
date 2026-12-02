@@ -1,7 +1,7 @@
 {
   "name": "triptina",
-  "version": "0.2.1",
-  "description": "Record trips you took and build future itineraries with your assistant.",
+  "version": "0.3.0",
+  "description": "Create and share useful travel itineraries with your own assistant, from past trips to future plans.",
   "author": {
     "name": "NGL Trips LLC",
     "url": "https://triptina.com"

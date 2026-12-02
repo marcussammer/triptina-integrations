@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "triptina",
-  "version": "0.2.1",
-  "description": "Record trips you took and build future itineraries with your assistant.",
+  "version": "0.3.0",
+  "description": "Create and share useful travel itineraries with your own assistant, from past trips to future plans.",
   "author": {
     "name": "NGL Trips LLC",
     "url": "https://triptina.com"
@@ -12,8 +12,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Triptina",
-        "shortDescription": "Plan and record your trips",
-        "longDescription": "Record past trips and develop future plans with your assistant. Discover useful details from email, photos, files or memories you permit, save a private itinerary in Triptina, and verify the changes. Reuse installed access or a supported direct connection. Source access and publication remain separate choices.",
+        "shortDescription": "Create itineraries to share",
+        "longDescription": "Turn travel details into itineraries worth sharing, with maps, ordered days and selected photos. Work with your own assistant to reconstruct past trips, develop future plans and publish a public itinerary when you choose. Private journals and plans are welcome too. Your assistant needs suitable tools, permitted sources and Triptina access; publication requires your request and the appropriate permission.",
         "developerName": "NGL Trips LLC",
         "category": "Productivity",
         "capabilities": [
@@ -25,9 +25,9 @@
         "privacyPolicyURL": "https://triptina.com/privacy",
         "termsOfServiceURL": "https://triptina.com/terms",
         "defaultPrompt": [
-          "Help me reconstruct my Portugal trip from records I let you access, and record it privately in Triptina.",
-          "Help me plan a week in Japan. Add my ideas and useful links to a private trip plan.",
-          "Move the museum visit to Tuesday in my Portugal trip and show me the saved correction."
+          "A friend asked for my Portugal itinerary. Reconstruct it with permitted details and photos; prepare a version I can publish.",
+          "Help me plan a week in Japan. Keep it private while we develop places, activities and useful links.",
+          "Publish the reviewed public version of my Portugal itinerary, then give me its verified public link."
         ],
         "composerIcon": "./assets/triptina.png",
         "logo": "./assets/triptina.png"
@@ -43,10 +43,10 @@
               "expected_behavior": "Checks installed tools and reuses valid access. Reports actual allowed actions without changing trip content or creating a second connection."
             },
             {
-              "description": "Create and check a private trip",
-              "prompt": "Record a new fictional trip I took called Review Harbor. Day one was a harbor walk and museum visit. Day two was a coastal walk.",
-              "tools_triggered": "getAccount, createTrip, createDay, createExperience, placeExperience, readTrip",
-              "expected_behavior": "Creates one private taken trip with two days and three separate visits on their requested days. Reads back the saved entries and links the trip."
+              "description": "Prepare an illustrated itinerary for sharing",
+              "prompt": "Using the permitted fictional Review Harbor notes and scene photos, make an itinerary I can share. Add suitable photos and show me the public version; leave it unpublished.",
+              "tools_triggered": "getAccount, createTrip, createDay, createExperience, placeExperience, stageAsset, uploadAsset, placePhoto, createDerivative, selectPhoto, readTrip, previewTrip, readPreviewPhoto",
+              "expected_behavior": "Builds useful candidate prose and ordered visits from supported facts. Uploads only authorized selected images, preserves originals, prepares accepted public candidates and verifies processed photos at the intended days/experiences. Ordinary editing access suffices; no publishing opt-in or repeated photo-use approval is requested. Reports actual gaps and provides the private review link without activation."
             },
             {
               "description": "Correct an existing trip",
@@ -55,10 +55,10 @@
               "expected_behavior": "Locates the existing sample, preserves its trip ID and other content, and verifies the new title. An already-applied correction is reported without making a duplicate."
             },
             {
-              "description": "Inspect what could be shared",
-              "prompt": "Show me what a traveler would see in the public version of the fictional Review Coast trip. Keep it private.",
-              "tools_triggered": "listTrips, previewTrip",
-              "expected_behavior": "Reads the private preview, describes the selected content and keeps private notes or prices out of the public description. Leaves the trip unpublished."
+              "description": "Complete requested and permitted publication",
+              "prompt": "Publish the reviewed fictional Review Harbor itinerary with its selected processed photos. This connection has publishing enabled. Give me the working public link.",
+              "tools_triggered": "getAccount, readTrip, publicationStatus, preparePublication, readPreparedEdition, readPreparedPhoto, activatePublication, readPublicTrip, readPublicPhoto",
+              "expected_behavior": "Checks current publication rights, revisions and selected photo versions; prepares and inspects the exact edition/photos, activates under the explicit request and verifies anonymous public output before linking it. Preserves private originals/evidence, exclusions and contributor consent. An actual blocker is reported without bypass."
             },
             {
               "description": "Respect a limited source request and uncertain attendance",
@@ -88,7 +88,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Version 0.2.1 adds the approved MIT license and explicit brand scope notice to every distribution form. The shared private authoring workflow and current REST/MCP connection support are unchanged. Directory approval and actual-client acceptance are separate."
+        "release_notes": "Version 0.3.0 leads with useful itineraries to share, clarifies authorized photo selection and processed-copy preparation, and carries requested permitted publication through verification. Private-only tasks, source boundaries, exclusions and publication permissions are preserved. Prepared packages do not establish directory approval or actual-client acceptance."
       }
     }
   },
