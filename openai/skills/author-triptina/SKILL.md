@@ -3,7 +3,7 @@ name: author-triptina
 description: Create, improve, inspect or publish useful itineraries in Triptina from sources the traveler permits. Use for past trips, future plans, private records, sharing preparation, corrections and connection resumption; general travel advice alone does not require this skill.
 license: MIT
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Author a Triptina itinerary
@@ -36,7 +36,7 @@ Read existing records and all relevant pages before edits. Preserve IDs, explici
 
 Each successful command persists immediately; a sequence can partially succeed. Say **collected** or **drafted** before a write succeeds, **saved** after its receipt, and **verified** only after reading the exact changed structured records. Check day placement, lodging nights, relationships and the requested correction; a receipt or renamed trip title does not verify a changed activity. If possible, inspect the actual UI separately and say when only data readback was possible. A simple private correction does not require a publication preview. For a shareable result, inspect `previewTrip`, its coverage/omissions and the actual selected processed photos. Check that known, authorized details and photos appear on the intended days/experiences; explain actual omissions. Use the current photo-help skip option when appropriate. Ordinary preview and photo preparation do not require publishing enabled.
 
-When publication is requested and the connection has its separate publishing opt-in, follow the current server preparation/inspection/activation workflow and verify the anonymous public page and photos. Otherwise, for a sharing task, leave the itinerary ready for the owner to review and publish when they choose.
+When publication is requested and the connection has its separate publishing opt-in, inspect the exact prepared edition. For a limited update such as adding photos, compare its document and processed photos with the current public edition before activation. If the replacement includes other changes or you cannot verify its scope, leave it prepared and explain what needs review. On an integrated site, give the owner the exact signed-in inspection link `/my-trips/view/{tripId}/preview/{editionId}` on the connection’s origin. Stop on a host refusal. After authorized activation verify the anonymous public page and photos. Otherwise, for a sharing task, leave the itinerary ready for the owner to review and publish when they choose.
 
 Finish with the result link matching the completed task: the working itinerary while preparing, or the verified public link after authorized publication. Explain useful changes, partial saves, unresolved material facts and the next resumable action when work remains. Judge completion against the person's goal and permitted sources. Do not describe drafted content as saved or an unread change as verified; ordinary editing does not grant publication authority.
 
