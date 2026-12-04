@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "triptina",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Create and share useful travel itineraries with your own assistant, from past trips to future plans.",
   "author": {
     "name": "NGL Trips LLC",
@@ -88,7 +88,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Version 0.3.5 adds grounded, concise browsing-card authoring through the existing metadata operation, with preview checks and compatible omission, clear and restore behavior. To update an installed copy, use the update process supported by its host."
+        "release_notes": "Version 0.3.6 adds guarded day order, unordered peers, one-sided precedence and independent outings alongside authored browsing cards. To update an installed copy, use the update process supported by its host."
       }
     }
   },
